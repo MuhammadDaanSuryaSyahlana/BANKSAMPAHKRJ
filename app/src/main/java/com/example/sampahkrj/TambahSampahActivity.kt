@@ -74,10 +74,6 @@ class TambahSampahActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Simulasikan penyimpanan data (misalnya menyimpan ke database atau API)
-            // Anda bisa menambahkan logika untuk menyimpan data ke database atau server di sini
-
-            // Tampilkan toast sukses
             Toast.makeText(this, "Data sampah berhasil ditambahkan", Toast.LENGTH_SHORT).show()
 
             // Kosongkan form setelah tambah

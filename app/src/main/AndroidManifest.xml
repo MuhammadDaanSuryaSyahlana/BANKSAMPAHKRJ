@@ -18,9 +18,10 @@
         android:theme="@style/Theme.SampahKRJ">
 
         <!-- API Key Google Maps -->
+        <!-- Key ini dipindahkan dari strings.xml. Pastikan key ini valid. -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="@string/google_maps_api_key" />
+            android:value="AIzaSyBh6oiAWiAvw6zDK1rm7YxT1HLyGyvhlXE" />
 
         <!-- Maps Activity -->
         <activity android:name=".MapsActivity" />
@@ -39,19 +40,19 @@
 
         <!-- Login Activity -->
         <activity android:name=".DaftarActivity" android:exported="true" />
+        
+        <!-- Login Activity -->
+        <activity android:name=".LoginActivity" android:exported="true" />
 
-
+        <!-- Main Activity -->
         <activity
-            android:name=".LoginActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Main Activity (bukan launcher lagi) -->
-        <activity android:name=".MainActivity" android:exported="true" />
 
     </application>
 

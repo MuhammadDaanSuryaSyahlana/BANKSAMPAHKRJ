@@ -6,44 +6,15 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_grad_purple_blue">
 
-    <!-- Judul -->
-    <TextView
-        android:id="@+id/txtTitleDaftar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Daftar Akun"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="#6366F1"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="60dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Subjudul -->
-    <TextView
-        android:id="@+id/txtSubtitleDaftar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Buat akun dengan email dan password"
-        android:textSize="13sp"
-        android:textColor="#6366F1"
-        app:layout_constraintTop_toBottomOf="@id/txtTitleDaftar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp"
-        android:gravity="center"/>
-
-    <!-- Card Form -->
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardDaftar"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="24dp"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="24dp"
         app:cardElevation="10dp"
-        app:cardBackgroundColor="#CCFFFFFF"
-        app:layout_constraintTop_toBottomOf="@id/txtSubtitleDaftar"
+        app:cardBackgroundColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -51,86 +22,105 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:padding="32dp"
+            android:gravity="center_horizontal">
 
-            <!-- Email -->
+            <ImageView
+                android:id="@+id/imgLogoDaftar"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/logo_baru"
+                android:contentDescription="Logo" />
+
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Buat Akun Baru"
+                android:textColor="#2D3436"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Silakan isi data diri Anda"
+                android:textColor="#636E72"
+                android:textSize="14sp" />
+
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Bikin Email"
-                android:textColor="#1F1B4D"
-                android:textSize="14sp"/>
+                android:layout_marginTop="32dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-            <EditText
-                android:id="@+id/edtEmail"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:background="@drawable/bg_input_blue"
-                android:hint="Masukkan email kamu"
-                android:paddingHorizontal="16dp"
-                android:inputType="textEmailAddress"
-                android:textColor="#111827"
-                android:textColorHint="#7C83A5"
-                android:layout_marginTop="6dp"/>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Email Address"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Password -->
-            <TextView
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Bikin Password"
-                android:textColor="#1F1B4D"
-                android:textSize="14sp"
-                android:layout_marginTop="14dp"/>
+                android:layout_marginTop="16dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:passwordToggleEnabled="true"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-            <EditText
-                android:id="@+id/edtPassword"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:background="@drawable/bg_input_blue"
-                android:hint="Minimal 6 karakter"
-                android:paddingHorizontal="16dp"
-                android:inputType="textPassword"
-                android:textColor="#111827"
-                android:textColorHint="#7C83A5"
-                android:layout_marginTop="6dp"/>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Password"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Tombol Daftar -->
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDaftar"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:text="Daftar Sekarang"
-                android:textAllCaps="false"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:text="DAFTAR"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:layout_marginTop="22dp"
-                android:backgroundTint="#6366F1"
-                android:textColor="#FFFFFF"/>
+                app:cornerRadius="12dp"
+                android:backgroundTint="#00838F"/>
 
-            <TextView
-                android:id="@+id/tvKeLogin"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sudah punya akun? Login"
-                android:textSize="13sp"
-                android:textColor="#4F46E5"
-                android:textStyle="bold"
-                android:layout_marginTop="10dp"
-                android:layout_gravity="center_horizontal" />
+                android:orientation="horizontal"
+                android:layout_marginTop="24dp">
 
-            <!-- Info bawah -->
-            <TextView
-                android:id="@+id/txtInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Data akan disimpan untuk login berikutnya"
-                android:textSize="12sp"
-                android:textColor="#4B5563"
-                android:layout_marginTop="10dp"
-                android:layout_gravity="center_horizontal"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sudah punya akun? "
+                    android:textColor="#636E72" />
+
+                <TextView
+                    android:id="@+id/tvKeLogin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Login"
+                    android:textColor="#6C5CE7"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
 
         </LinearLayout>
-
     </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

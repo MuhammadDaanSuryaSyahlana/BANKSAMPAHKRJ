@@ -1,13 +1,14 @@
 package com.example.sampahkrj
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.FirebaseDatabase
 
 class DaftarActivity : AppCompatActivity() {
 
@@ -15,13 +16,16 @@ class DaftarActivity : AppCompatActivity() {
     private lateinit var edtPassword: EditText
     private lateinit var btnDaftar: Button
     private lateinit var tvKeLogin: TextView
-    private lateinit var sharedPref: SharedPreferences
+    private lateinit var auth: FirebaseAuth
+    private lateinit var database: FirebaseDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_register)   // atau activity_daftar
+        setContentView(R.layout.activity_register)
 
-        sharedPref = getSharedPreferences("USER_PREF", MODE_PRIVATE)
+        // Inisialisasi Firebase dengan cara standar
+        auth = FirebaseAuth.getInstance()
+        database = FirebaseDatabase.getInstance("https://banksampahkrj-78f0d-default-rtdb.asia-southeast1.firebasedatabase.app/")
 
         edtEmail = findViewById(R.id.edtEmail)
         edtPassword = findViewById(R.id.edtPassword)
@@ -29,17 +33,16 @@ class DaftarActivity : AppCompatActivity() {
         tvKeLogin = findViewById(R.id.tvKeLogin)
 
         btnDaftar.setOnClickListener {
-            simpanAkun()
+            daftarAkunFirebase()
         }
 
-        // 🔹 jika SUDAH punya akun, langsung ke LoginActivity
         tvKeLogin.setOnClickListener {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
     }
 
-    private fun simpanAkun() {
+    private fun daftarAkunFirebase() {
         val email = edtEmail.text.toString().trim()
         val password = edtPassword.text.toString().trim()
 
@@ -47,26 +50,40 @@ class DaftarActivity : AppCompatActivity() {
             Toast.makeText(this, "Email dan password tidak boleh kosong", Toast.LENGTH_SHORT).show()
             return
         }
-
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            Toast.makeText(this, "Format email tidak valid", Toast.LENGTH_SHORT).show()
-            return
-        }
-
         if (password.length < 6) {
             Toast.makeText(this, "Password minimal 6 karakter", Toast.LENGTH_SHORT).show()
             return
         }
 
-        sharedPref.edit()
-            .putString("USER_EMAIL", email)
-            .putString("USER_PASSWORD", password)
-            .apply()
+        auth.createUserWithEmailAndPassword(email, password)
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    val user = auth.currentUser
+                    val userId = user?.uid
 
-        Toast.makeText(this, "Akun berhasil didaftarkan!", Toast.LENGTH_SHORT).show()
+                    if (userId != null) {
+                        val userRef = database.getReference("users").child(userId)
+                        val userData = mapOf("email" to email)
 
-        // Setelah daftar, arahkan ke login
-        startActivity(Intent(this, LoginActivity::class.java))
-        finish()
+                        userRef.setValue(userData).addOnCompleteListener { dbTask ->
+                            if (dbTask.isSuccessful) {
+                                Toast.makeText(this, "Akun berhasil didaftarkan!", Toast.LENGTH_SHORT).show()
+                                auth.signOut() // Logout agar user harus login manual
+                                startActivity(Intent(this, LoginActivity::class.java))
+                                finish()
+                            } else {
+                                Toast.makeText(baseContext, "Gagal menyimpan data: ${dbTask.exception?.message}", Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    } else {
+                        Toast.makeText(this, "Akun dibuat, tapi gagal mendapatkan ID Pengguna.", Toast.LENGTH_SHORT).show()
+                        auth.signOut()
+                        startActivity(Intent(this, LoginActivity::class.java))
+                        finish()
+                    }
+                } else {
+                    Toast.makeText(baseContext, "Pendaftaran gagal: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                }
+            }
     }
 }

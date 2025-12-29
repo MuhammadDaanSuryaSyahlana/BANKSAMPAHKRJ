@@ -5,310 +5,340 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_teal"
-    tools:context=".MainActivity">
+    android:background="#F5F6FA"
+    tools:context=".DashboardActivity">
 
-<!--    <com.google.android.material.button.MaterialButton-->
-<!--        android:id="@+id/btnLihatLokasi"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="108dp"-->
-<!--        android:layout_marginEnd="24dp"-->
-<!--        android:backgroundTint="@color/card_dark_teal"-->
-<!--        android:minHeight="40dp"-->
-<!--        android:text="Lihat Lokasi"-->
-<!--        android:textColor="@color/white"-->
-<!--        app:cornerRadius="20dp"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintTop_toTopOf="parent" />-->
+    <!-- Header Background -->
+    <View
+        android:id="@+id/viewHeader"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/bg_grad_purple_blue"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- Welcome Section -->
     <TextView
         android:id="@+id/tvWelcome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="8dp"
-        android:text="Selamat Datang"
-        android:textColor="@color/white"
-        android:textSize="24sp"
+        android:layout_marginTop="40dp"
+        android:text="Selamat Datang,"
+        android:textColor="#2C3E50"
+        android:textSize="16sp"
+        android:alpha="0.9"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnLogout" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/tvEmail"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
         android:layout_marginTop="4dp"
-        android:text="admin@gmail.com"
-        android:textColor="@color/white"
-        android:textSize="14sp"
+        android:layout_marginEnd="16dp"
+        android:text="User"
+        android:textColor="#2C3E50"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintEnd_toStartOf="@+id/btnLogout"
         app:layout_constraintStart_toStartOf="@+id/tvWelcome"
         app:layout_constraintTop_toBottomOf="@+id/tvWelcome" />
 
+    <!-- Logout Button (Icon) -->
+    <ImageButton
+        android:id="@+id/btnLogout"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_lock_power_off"
+        app:tint="#2C3E50"
+        android:contentDescription="Logout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvWelcome"
+        app:layout_constraintBottom_toBottomOf="@+id/tvEmail"/>
+
+    <!-- Saldo Card -->
     <androidx.cardview.widget.CardView
         android:id="@+id/cvSaldo"
         android:layout_width="match_parent"
-        android:layout_height="150dp"
+        android:layout_height="wrap_content"
         android:layout_marginHorizontal="24dp"
         android:layout_marginTop="24dp"
-        app:cardBackgroundColor="@color/card_dark_teal"
         app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
+        app:cardElevation="10dp"
+        app:cardBackgroundColor="#FFFFFF"
         app:layout_constraintTop_toBottomOf="@+id/tvEmail">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="16dp">
+            android:layout_height="wrap_content"
+            android:padding="20dp">
 
             <TextView
+                android:id="@+id/tvLabelSaldo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SALDO"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                android:textSize="18sp"
+                android:text="Total Saldo Anda"
+                android:textColor="#7F8C8D"
+                android:textSize="14sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Rp.0"
-                android:textColor="@color/white"
-                android:textSize="18sp"
-                android:textStyle="italic"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <ImageView
-                android:id="@+id/imgWeight"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:src="@android:drawable/ic_dialog_info"
-                app:tint="@color/white"
-                app:layout_constraintBottom_toTopOf="@+id/tvWeightVal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="packed" />
-
-            <TextView
-                android:id="@+id/tvWeightVal"
+                android:id="@+id/tvSaldoDashboard"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="0 Kg"
-                android:textColor="@color/white"
-                android:textSize="16sp"
+                android:text="Rp.0"
+                android:textColor="#2C3E50"
+                android:textSize="28sp"
                 android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/imgWeight" />
+                app:layout_constraintTop_toBottomOf="@id/tvLabelSaldo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="end"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <ImageView
+                    android:id="@+id/imgWeight"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@android:drawable/ic_dialog_info"
+                    app:tint="#27AE60"/>
+
+                <TextView
+                    android:id="@+id/tvWeightVal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="0 Kg"
+                    android:textColor="#27AE60"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.cardview.widget.CardView>
 
+    <!-- Menu Grid -->
     <GridLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="12dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
         android:columnCount="2"
-        android:rowCount="2"
+        android:rowCount="3"
+        android:padding="12dp"
+        android:alignmentMode="alignMargins"
         app:layout_constraintTop_toBottomOf="@+id/cvSaldo"
-        tools:layout_editor_absoluteX="16dp">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- CardView Setor Sampah -->
+        <!-- Setor Sampah -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cvSetorSampah"
             android:layout_width="0dp"
-            android:layout_height="140dp"
+            android:layout_height="wrap_content"
             android:layout_columnWeight="1"
             android:layout_margin="8dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:gravity="center"
+                android:paddingVertical="24dp"
+                android:paddingHorizontal="16dp">
 
                 <ImageView
                     android:id="@+id/imgSetorSampah"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@android:drawable/ic_menu_upload" />
+                    android:src="@android:drawable/ic_menu_upload"
+                    app:tint="#6C5CE7"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSetorSampah"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
                     android:text="Setor Sampah"
-                    android:textColor="@color/design_default_color_background"
-                    android:textSize="14sp" />
-
+                    android:layout_marginTop="12dp"
+                    android:textStyle="bold"
+                    android:textColor="#2D3436"
+                    android:textSize="14sp"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- CardView Penarikan Uang -->
+        <!-- Penarikan Uang -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cvPenarikanUang"
             android:layout_width="0dp"
-            android:layout_height="140dp"
+            android:layout_height="wrap_content"
             android:layout_columnWeight="1"
             android:layout_margin="8dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:gravity="center"
+                android:paddingVertical="24dp"
+                android:paddingHorizontal="16dp">
 
                 <ImageView
                     android:id="@+id/imgPenarikanUang"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@android:drawable/ic_menu_send" />
+                    android:src="@android:drawable/ic_menu_send"
+                    app:tint="#E17055"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnPenarikanUang"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Penarikan Uang"
-                    android:textColor="@color/design_default_color_background"
-                    android:textSize="14sp" />
+                    android:text="Tarik Saldo"
+                    android:layout_marginTop="12dp"
+                    android:textStyle="bold"
+                    android:textColor="#2D3436"
+                    android:textSize="14sp"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- CardView Riwayat Setor -->
+        <!-- Riwayat Setor -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cvRiwayatSetor"
             android:layout_width="0dp"
-            android:layout_height="140dp"
+            android:layout_height="wrap_content"
             android:layout_columnWeight="1"
             android:layout_margin="8dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:gravity="center"
+                android:paddingVertical="24dp"
+                android:paddingHorizontal="16dp">
 
                 <ImageView
                     android:id="@+id/imgRiwayatSetor"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@android:drawable/ic_menu_agenda" />
+                    android:src="@android:drawable/ic_menu_agenda"
+                    app:tint="#0984E3"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRiwayatSetor"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Riwayat Setor"
-                    android:textColor="@color/design_default_color_background"
-                    android:textSize="14sp" />
+                    android:text="Riwayat"
+                    android:layout_marginTop="12dp"
+                    android:textStyle="bold"
+                    android:textColor="#2D3436"
+                    android:textSize="14sp"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- CardView Jenis Sampah -->
+        <!-- Jenis Sampah -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cvJenisSampah"
             android:layout_width="0dp"
-            android:layout_height="140dp"
+            android:layout_height="wrap_content"
             android:layout_columnWeight="1"
             android:layout_margin="8dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:gravity="center"
+                android:paddingVertical="24dp"
+                android:paddingHorizontal="16dp">
 
                 <ImageView
                     android:id="@+id/imgJenisSampah"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@android:drawable/ic_menu_delete" />
+                    android:src="@android:drawable/ic_menu_delete"
+                    app:tint="#00B894"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnJenisSampah"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
                     android:text="Jenis Sampah"
-                    android:textColor="@color/design_default_color_background"
-                    android:textSize="14sp" />
+                    android:layout_marginTop="12dp"
+                    android:textStyle="bold"
+                    android:textColor="#2D3436"
+                    android:textSize="14sp"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- LOKASI -->
+        <!-- Lihat Lokasi -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cvLihatLokasi"
             android:layout_width="0dp"
-            android:layout_height="140dp"
+            android:layout_height="wrap_content"
             android:layout_columnWeight="1"
             android:layout_margin="8dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="8dp">
+                android:gravity="center"
+                android:paddingVertical="24dp"
+                android:paddingHorizontal="16dp">
 
                 <ImageView
                     android:id="@+id/imgLihatLokasi"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:src="@android:drawable/ic_menu_mapmode" />
+                    android:src="@android:drawable/ic_menu_mapmode"
+                    app:tint="#FD79A8"/>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLihatLokasi"
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Lihat Lokasi"
-                    android:textColor="@color/design_default_color_background"
-                    android:textSize="14sp"
-                    tools:ignore="DuplicateIds" />
-
+                    android:text="Lokasi"
+                    android:layout_marginTop="12dp"
+                    android:textStyle="bold"
+                    android:textColor="#2D3436"
+                    android:textSize="14sp"/>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
     </GridLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnLogout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:layout_marginEnd="24dp"
-        android:backgroundTint="@color/btn_blue"
-        android:minHeight="40dp"
-        android:text="LOGOUT"
-        android:textSize="12sp"
-        app:cornerRadius="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
